@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --bp-charcoal: #171717;
+  --bp-charcoal-soft: #242320;
+  --bp-offwhite: #f5f3ee;
+  --bp-beige: #d8cbb8;
+  --bp-beige-soft: #ebe5dc;
+  --bp-stone: #85827b;
+  --bp-stone-accessible: #5b5851;
+  --bp-olive: #777b65;
+  --bp-white: #ffffff;
+  --bp-copper: #a77b52;
+  --bp-copper-accessible: #855e3a;
+  --bp-copper-light: #c5986d;
+  --bp-rule-light: rgba(23, 23, 23, 0.14);
+  --bp-rule-dark: rgba(245, 243, 238, 0.16);
+  --bp-error: #b42318;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-charcoal: var(--bp-charcoal);
+  --color-offwhite: var(--bp-offwhite);
+  --color-beige: var(--bp-beige);
+  --color-beige-soft: var(--bp-beige-soft);
+  --color-stone: var(--bp-stone);
+  --color-stone-accessible: var(--bp-stone-accessible);
+  --color-olive: var(--bp-olive);
+  --color-copper: var(--bp-copper);
+  --color-copper-accessible: var(--bp-copper-accessible);
+  --color-copper-light: var(--bp-copper-light);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--bp-offwhite);
+  color: var(--bp-charcoal);
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--bp-offwhite);
+  color: var(--bp-charcoal);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Architectural fluid display scales (max <= 2.4x min for WCAG 1.4.4 zoom) */
+.text-display-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.85rem, 2rem + 4vw, 6.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.text-display-section {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 1.55rem + 2.8vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.text-display-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 1.25rem + 1.5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Subtle architectural blueprint grid overlay utility */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(245, 243, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 238, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--bp-copper);
+  outline-offset: 3px;
+}
+
+/* Screen-reader utility preserving accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Post-interaction form validation styling (Modern Web Guidance) */
+.bp-field-control:is(:user-invalid, .bp-user-invalid) {
+  border-color: var(--bp-error);
+}
+
+.bp-field-control:is(:user-valid, .bp-user-valid) {
+  border-color: var(--bp-olive);
+}
+
+/* Subtle custom hairline scrollbar for horizontal editorial tracks */
+.bp-scroll-track {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bp-copper) transparent;
+}
+
+.bp-scroll-track::-webkit-scrollbar {
+  height: 4px;
+}
+
+.bp-scroll-track::-webkit-scrollbar-track {
+  background: rgba(23, 23, 23, 0.08);
+}
+
+.bp-scroll-track::-webkit-scrollbar-thumb {
+  background-color: var(--bp-copper);
+}
+
+/* Forced colors (Windows High Contrast Mode) support */
+@media (forced-colors: active) {
+  .bp-button-primary,
+  .bp-button-outline {
+    border: 1px solid ButtonText;
+  }
+
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Respect user reduced motion cleanly without breaking final states */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
